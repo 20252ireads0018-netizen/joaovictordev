@@ -18,4 +18,6 @@ public interface ProdutoIService {
     List<Produto> findByNome(String termo);
 
     List<Produto> findComEstoqueAbaixoDe(int limite);
+
+    List<Produto> findReposicaoDoFornecedor(String fornecedor, int limite);
 }

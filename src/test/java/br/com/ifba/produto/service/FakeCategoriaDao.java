@@ -5,7 +5,6 @@ import br.com.ifba.produto.dao.CategoriaIDao;
 import br.com.ifba.produto.entity.Categoria;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 class FakeCategoriaDao implements CategoriaIDao {
 
@@ -43,7 +42,13 @@ class FakeCategoriaDao implements CategoriaIDao {
     }
 
     @Override
-    public Optional<Categoria> findByNome(String nome) {
-        return categorias.stream().filter(c -> c.getNome().equalsIgnoreCase(nome.trim())).findFirst();
+    public boolean existsByNomeIgnoreCase(String nome) {
+        return categorias.stream().anyMatch(c -> c.getNome().equalsIgnoreCase(nome.trim()));
+    }
+
+    @Override
+    public boolean existsByNomeIgnoreCaseAndIdNot(String nome, Long id) {
+        return categorias.stream()
+                .anyMatch(c -> c.getNome().equalsIgnoreCase(nome.trim()) && !c.getId().equals(id));
     }
 }

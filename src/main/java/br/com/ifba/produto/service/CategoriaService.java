@@ -1,11 +1,13 @@
 package br.com.ifba.produto.service;
 
 import org.springframework.stereotype.Service;
+import br.com.ifba.infrastructure.exception.PersistenciaException;
 import br.com.ifba.infrastructure.exception.RegraNegocioException;
 import br.com.ifba.produto.dao.CategoriaIDao;
 import br.com.ifba.produto.entity.Categoria;
 import java.util.List;
-import java.util.Optional;
+import java.util.function.Supplier;
+import org.springframework.dao.DataAccessException;
 
 @Service
 public class CategoriaService implements CategoriaIService {
@@ -21,7 +23,7 @@ public class CategoriaService implements CategoriaIService {
     @Override
     public Categoria save(Categoria categoria) {
         validar(categoria);
-        return dao.save(categoria);
+        return noBanco("salvar a categoria", () -> dao.save(categoria));
     }
 
     @Override
@@ -30,7 +32,7 @@ public class CategoriaService implements CategoriaIService {
             throw new RegraNegocioException("Selecione uma categoria para editar.");
         }
         validar(categoria);
-        return dao.update(categoria);
+        return noBanco("editar a categoria", () -> dao.update(categoria));
     }
 
     @Override
@@ -38,7 +40,10 @@ public class CategoriaService implements CategoriaIService {
         if (categoria == null || categoria.getId() == null) {
             throw new RegraNegocioException("Selecione uma categoria para excluir.");
         }
-        dao.delete(categoria);
+        noBanco("excluir a categoria", () -> {
+            dao.delete(categoria);
+            return null;
+        });
     }
 
     @Override
@@ -46,12 +51,12 @@ public class CategoriaService implements CategoriaIService {
         if (id == null) {
             throw new RegraNegocioException("Informe a categoria que deseja buscar.");
         }
-        return dao.findById(id);
+        return noBanco("buscar a categoria", () -> dao.findById(id));
     }
 
     @Override
     public List<Categoria> findAll() {
-        return dao.findAll();
+        return noBanco("listar as categorias", dao::findAll);
     }
 
     private void validar(Categoria categoria) {
@@ -65,10 +70,25 @@ public class CategoriaService implements CategoriaIService {
         if (nome.length() > TAMANHO_MAXIMO_NOME) {
             throw new RegraNegocioException("O nome da categoria deve ter no máximo " + TAMANHO_MAXIMO_NOME + " caracteres.");
         }
-        Optional<Categoria> existente = dao.findByNome(nome);
-        if (existente.isPresent() && !existente.get().getId().equals(categoria.getId())) {
+        if (nomeJaUsado(nome, categoria.getId())) {
             throw new RegraNegocioException("Já existe uma categoria com o nome " + nome + ".");
         }
         categoria.setNome(nome);
+    }
+
+    /** Pergunta ao banco so se o nome existe, sem carregar a categoria inteira. */
+    private boolean nomeJaUsado(String nome, Long idAtual) {
+        return noBanco("verificar o nome da categoria", () -> idAtual == null
+                ? dao.existsByNomeIgnoreCase(nome)
+                : dao.existsByNomeIgnoreCaseAndIdNot(nome, idAtual));
+    }
+
+    /** Erros do banco (Spring) viram PersistenciaException, que e o que as telas tratam. */
+    private <T> T noBanco(String acao, Supplier<T> operacao) {
+        try {
+            return operacao.get();
+        } catch (DataAccessException e) {
+            throw new PersistenciaException("Não foi possível " + acao + ".", e);
+        }
     }
 }
