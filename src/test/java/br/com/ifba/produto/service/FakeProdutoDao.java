@@ -54,4 +54,13 @@ class FakeProdutoDao implements ProdutoIDao {
     public List<Produto> findComEstoqueAbaixoDe(int limite) {
         return produtos.stream().filter(p -> p.getEstoque() < limite).toList();
     }
+
+    @Override
+    public List<Produto> findReposicaoDoFornecedor(String fornecedor, int limite) {
+        return produtos.stream()
+                .filter(p -> p.getFornecedor() != null && p.getFornecedor().equalsIgnoreCase(fornecedor))
+                .filter(p -> p.getEstoque() < limite)
+                .sorted(Comparator.comparingInt(Produto::getEstoque).thenComparing(Produto::getNome))
+                .toList();
+    }
 }

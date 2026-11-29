@@ -1,12 +1,30 @@
 package br.com.ifba.produto.dao;
 
-import br.com.ifba.infrastructure.dao.GenericIDao;
 import br.com.ifba.produto.entity.Categoria;
-import java.util.Optional;
+import java.util.List;
 
-/** Acesso a dados de Categoria: o CRUD generico mais a busca pelo nome, que e unico. */
-public interface CategoriaIDao extends GenericIDao<Categoria> {
+/**
+ * O que o service precisa do banco para Categoria. Quem implementa e o
+ * CategoriaRepository (Spring Data); nos testes de service, o FakeCategoriaDao.
+ */
+public interface CategoriaIDao {
 
-    /** Categoria com exatamente este nome (sem diferenciar maiusculas), se existir. */
-    Optional<Categoria> findByNome(String nome);
+    Categoria save(Categoria categoria);
+
+    /** Lanca EntidadeNaoEncontradaException se a categoria nao existir mais. */
+    Categoria update(Categoria categoria);
+
+    /** Lanca EntidadeNaoEncontradaException se a categoria nao existir mais. */
+    void delete(Categoria categoria);
+
+    /** Lanca EntidadeNaoEncontradaException em vez de devolver null. */
+    Categoria findById(Long id);
+
+    List<Categoria> findAll();
+
+    /** Ja existe categoria com este nome (sem diferenciar maiusculas)? */
+    boolean existsByNomeIgnoreCase(String nome);
+
+    /** Ja existe OUTRA categoria (id diferente) com este nome? Usado ao editar. */
+    boolean existsByNomeIgnoreCaseAndIdNot(String nome, Long id);
 }
