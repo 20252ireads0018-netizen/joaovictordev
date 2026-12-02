@@ -82,6 +82,12 @@ public class CategoriaService implements CategoriaIService {
         log.debug("Categoria valida: {}", nome);
     }
 
+    /** Primeira linha da causa raiz (ex.: a violacao de chave estrangeira do banco). */
+    private static String causa(DataAccessException e) {
+        String mensagem = String.valueOf(e.getMostSpecificCause().getMessage());
+        return mensagem.lines().findFirst().orElse(mensagem);
+    }
+
     /** Regra de negocio violada: registra o aviso e devolve a excecao para a tela. */
     private RegraNegocioException recusar(String mensagem) {
         log.warn("Categoria recusada: {}", mensagem);
@@ -100,7 +106,8 @@ public class CategoriaService implements CategoriaIService {
         try {
             return operacao.get();
         } catch (DataAccessException e) {
-            log.error("Falha ao {}", acao, e);
+            log.error("Falha ao {}: {}", acao, causa(e));
+            log.trace("Pilha completa da falha ao {}", acao, e);
             throw new PersistenciaException("Não foi possível " + acao + ".", e);
         }
     }

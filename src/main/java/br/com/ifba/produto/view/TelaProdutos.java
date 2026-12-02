@@ -243,7 +243,7 @@ public class TelaProdutos extends JFrame {
     }
 
     private void erro(String acao, PersistenciaException e) {
-        log.error("Erro exibido na tela ao {}: {}", acao, e.getMessage());
+        log.warn("Usuario avisado na tela: nao foi possivel {}", acao);
         JOptionPane.showMessageDialog(this,
                 "Não foi possível " + acao + ".\n" + e.getMessage(),
                 "Erro", JOptionPane.ERROR_MESSAGE);
