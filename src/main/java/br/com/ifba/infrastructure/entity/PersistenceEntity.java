@@ -11,14 +11,8 @@ import lombok.ToString;
 
 /**
  * Superclasse de todas as entidades persistentes. Concentra o identificador,
- * para que nenhuma entidade precise declarar o proprio id.
- *
- * O id entra no equals/hashCode: assim dois produtos diferentes com os mesmos
- * dados nao viram "iguais".
- *
- * O setter do id continua existindo porque as telas (editar/excluir pela linha
- * selecionada) e os Fakes dos testes atribuem o id; tira-lo obrigaria a mudar
- * os testes, o que a Task 03 nao permite.
+ * para que nenhuma entidade precise declarar o proprio id. O setter continua
+ * porque as telas e os Fakes dos testes atribuem o id (ver README da atividade 24).
  */
 @MappedSuperclass
 @ToString

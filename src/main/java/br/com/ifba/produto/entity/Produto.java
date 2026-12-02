@@ -18,10 +18,7 @@ import lombok.ToString;
 /**
  * Produto do estoque da loja (PGCD). A tabela e criada pela migration V1
  * (db/migration/V1__cria_tabela_produto.sql); a coluna categoria_id vem da V2
- * e a chave estrangeira da V3.
- *
- * categoria fica fora do toString e do equals: ela e LAZY, e tocar nela fora
- * da sessao do Hibernate lanca LazyInitializationException.
+ * e a chave estrangeira da V3. categoria fica fora do toString/equals por ser LAZY.
  */
 @Entity
 @Table(name = "produto")
@@ -57,7 +54,6 @@ public class Produto extends PersistenceEntity {
     @JoinColumn(name = "categoria_id")
     private Categoria categoria;
 
-    /** Usado pela tela e pelos testes: produto ainda sem categoria. */
     public Produto(String nome, String fornecedor, BigDecimal preco, int estoque) {
         this(nome, fornecedor, preco, estoque, null);
     }
