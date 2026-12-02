@@ -1,5 +1,6 @@
 package br.com.ifba.produto.view;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import br.com.ifba.infrastructure.exception.EntidadeNaoEncontradaException;
 import br.com.ifba.infrastructure.exception.PersistenciaException;
@@ -12,8 +13,6 @@ import java.awt.GridLayout;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.function.Supplier;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -25,10 +24,10 @@ import javax.swing.JTextField;
 import javax.swing.WindowConstants;
 import javax.swing.table.DefaultTableModel;
 
+@Slf4j
 @Component
 public class TelaProdutos extends JFrame {
 
-    private static final Logger LOGGER = Logger.getLogger(TelaProdutos.class.getName());
 
     private final ProdutoIController controller;
     private final JanelaAuxiliar telaCategorias;
@@ -244,7 +243,7 @@ public class TelaProdutos extends JFrame {
     }
 
     private void erro(String acao, PersistenciaException e) {
-        LOGGER.log(Level.SEVERE, "Falha ao " + acao, e);
+        log.error("Erro exibido na tela ao {}: {}", acao, e.getMessage());
         JOptionPane.showMessageDialog(this,
                 "Não foi possível " + acao + ".\n" + e.getMessage(),
                 "Erro", JOptionPane.ERROR_MESSAGE);
