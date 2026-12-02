@@ -1,5 +1,6 @@
 package br.com.ifba.produto.service;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import br.com.ifba.infrastructure.exception.PersistenciaException;
 import br.com.ifba.infrastructure.exception.RegraNegocioException;
@@ -10,15 +11,12 @@ import java.util.function.Supplier;
 import org.springframework.dao.DataAccessException;
 
 @Service
+@RequiredArgsConstructor
 public class ProdutoService implements ProdutoIService {
 
     static final int TAMANHO_MAXIMO_NOME = 120;
 
     private final ProdutoIDao dao;
-
-    public ProdutoService(ProdutoIDao dao) {
-        this.dao = dao;
-    }
 
     @Override
     public Produto save(Produto produto) {

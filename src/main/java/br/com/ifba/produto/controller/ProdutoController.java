@@ -1,18 +1,16 @@
 package br.com.ifba.produto.controller;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import br.com.ifba.produto.entity.Produto;
 import br.com.ifba.produto.service.ProdutoIService;
 import java.util.List;
 
 @Controller
+@RequiredArgsConstructor
 public class ProdutoController implements ProdutoIController {
 
     private final ProdutoIService service;
-
-    public ProdutoController(ProdutoIService service) {
-        this.service = service;
-    }
 
     @Override
     public Produto save(Produto produto) {

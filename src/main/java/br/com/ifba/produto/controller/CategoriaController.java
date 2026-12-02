@@ -1,18 +1,16 @@
 package br.com.ifba.produto.controller;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import br.com.ifba.produto.entity.Categoria;
 import br.com.ifba.produto.service.CategoriaIService;
 import java.util.List;
 
 @Controller
+@RequiredArgsConstructor
 public class CategoriaController implements CategoriaIController {
 
     private final CategoriaIService service;
-
-    public CategoriaController(CategoriaIService service) {
-        this.service = service;
-    }
 
     @Override
     public Categoria save(Categoria categoria) {
