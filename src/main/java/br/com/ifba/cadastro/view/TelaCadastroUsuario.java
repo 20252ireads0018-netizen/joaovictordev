@@ -4,6 +4,7 @@
  */
 package br.com.ifba.cadastro.view;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import br.com.ifba.usuario.ValidadorUsuario;
 import javax.swing.JOptionPane;
@@ -12,10 +13,10 @@ import javax.swing.JOptionPane;
  *
  * @author xexpl
  */
+@Slf4j
 @Component
 public class TelaCadastroUsuario extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaCadastroUsuario.class.getName());
 
     private final ValidadorUsuario validador;
 
@@ -123,7 +124,7 @@ public class TelaCadastroUsuario extends javax.swing.JFrame {
                 }
             }
         } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
+            log.error("Nao foi possivel aplicar o tema Nimbus", ex);
         }
         //</editor-fold>
 

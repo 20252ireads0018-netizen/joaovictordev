@@ -4,3 +4,6 @@
 
 # Banco H2 local da aplicacao
 /data/
+
+# Log da aplicacao
+/logs/

@@ -5,6 +5,7 @@
 
 package br.com.ifba.login.view;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import javax.swing.ImageIcon;
 import java.awt.Image;
@@ -14,10 +15,10 @@ import java.awt.Image;
  *
  * @author xexpl
  */
+@Slf4j
 @Component
 public class LoginView extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(LoginView.class.getName());
 
     /**
      * Creates new form LoginView
@@ -149,7 +150,7 @@ public class LoginView extends javax.swing.JFrame {
                 }
             }
         } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
+            log.error("Nao foi possivel aplicar o tema Nimbus", ex);
         }
         //</editor-fold>
 
